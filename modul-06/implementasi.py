@@ -1,9 +1,8 @@
-
 from pyswip import Prolog
 prolog = Prolog()
 
 # IMPLEMENTASI FACTS
-prolog.assertz("jaringan_aktif_menggunakan_topologi_pohon")
+prolog.assertz("jaringan_aktif_menggunakan_topologi_pohon")     
 prolog.assertz("kabel_komunikasi_rentan_terhadap_panas")
 prolog.assertz("kabel_komunikasi_terpapar_api")
 prolog.assertz("material_kemasan_mudah_terbakar")
@@ -19,6 +18,11 @@ prolog.assertz("api_mengenai_perangkat_komunikasi")
 prolog.assertz("jaringan_komunikasi_berpusat_pada_panel_pengendali")
 prolog.assertz("konduktor_kabel_terputus")
 prolog.assertz("pasokan_daya_perangkat_terhenti")
+prolog.assertz("pemeliharaan_perangkat_tidak_memadai")
+prolog.assertz("relay_komunikasi_mengalami_kerusakan")
+prolog.assertz("perangkat_komunikasi_terpapar_asap")
+prolog.assertz("evaluasi_rute_alternatif_belum_optimal")
+prolog.assertz("jalur_komunikasi_antarlantai_terganggu")
 
 # IMPLEMENTASI RULES
 prolog.assertz("kabel_komunikasi_berisiko_rusak :- kabel_komunikasi_rentan_terhadap_panas, kabel_komunikasi_terpapar_api")
