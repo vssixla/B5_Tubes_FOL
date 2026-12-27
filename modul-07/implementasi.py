@@ -19,8 +19,6 @@ prolog.assertz("model_graf(jaringan_komunikasi, arah(tidak_berarah), bobot(panja
 
 
 # RULES INFERENSI RELASIONAL 
-# RULES INFERENSI RELASIONAL
-
 # Rule 1 - Risiko kerusakan kabel komunikasi
 prolog.assertz("berisiko_rusak_akibat(X, Y) :- rentan_terhadap(X, panas), terpapar(X, Y), Y = api")
 # Rule 2 - Identifikasi kebutuhan daya perangkat yang rusak
