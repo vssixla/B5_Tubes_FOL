@@ -1,0 +1,28 @@
+# Hanya memilih fakta gangguan yang aktif; tidak menyimpan hasil inferensi.
+# F01 konduktor putus, F06 paparan api, F08 daya terhenti, F09 detektor rusak.
+# F11 penyebaran api ke penyimpanan.
+scenarios:
+  S01:
+    name: Normal dalam model
+    active: []
+    note: Tidak ada fakta gangguan yang diaktifkan; bukan bukti seluruh perangkat sehat.
+  S02:
+    name: Paparan api
+    active: [F06, F11]
+    note: Paparan api tidak membuktikan konduktor putus.
+  S03:
+    name: Kabel terputus
+    active: [F01]
+    note: Ketergantungan N02 pada R03 diasumsikan sebelum pemulihan.
+  S04:
+    name: Seluruh pasokan daya terhenti
+    active: [F08]
+    note: Termasuk daya cadangan pada N02.
+  S05:
+    name: Gangguan gabungan (KB Modul 8)
+    active: [F01, F06, F08, F09, F11]
+    note: Skenario awal sesuai 17 facts dan 8 rules Modul 8.
+  S06:
+    name: Pemulihan kabel hipotetis
+    active: [F06, F08, F09, F11]
+    note: Fakta konduktor putus dinonaktifkan untuk simulasi pemulihan; bukan bukti rute alternatif tersedia.

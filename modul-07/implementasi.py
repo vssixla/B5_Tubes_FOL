@@ -9,7 +9,6 @@ prolog.assertz("kondisi_perangkat(n02, rusak)")
 prolog.assertz("kondisi_konduktor(r03, terputus)")
 prolog.assertz("membutuhkan(n02, daya_listrik)")
 
-
 # FACTS DENGAN STRUKTUR 
 prolog.assertz("perangkat(n01, jenis(panel_pengendali), lokasi(ruang_panel_alarm, 1))")
 prolog.assertz("perangkat(n02, jenis(detektor_asap), lokasi(area_penerimaan, 1))")
@@ -17,15 +16,13 @@ prolog.assertz("jaringan(jaringan_komunikasi, jumlah_vertex(29), jumlah_edge_kan
 prolog.assertz("jaringan_aktif(jaringan_komunikasi, jumlah_edge(28), panjang_meter(184.42))")
 prolog.assertz("model_graf(jaringan_komunikasi, arah(tidak_berarah), bobot(panjang_kabel, meter))")
 
-
 # RULES INFERENSI RELASIONAL 
 # Rule 1 - Risiko kerusakan kabel komunikasi
-prolog.assertz("berisiko_rusak_akibat(X, Y) :- rentan_terhadap(X, panas), terpapar(X, Y), Y = api")
+berisiko_rusak_akibat(X, Y) :- rentan_terhadap(X, panas), terpapar(X, Y), Y = api.
 # Rule 2 - Identifikasi kebutuhan daya perangkat yang rusak
-prolog.assertz("perangkat_rusak_membutuhkan(X, Y) :- kondisi_perangkat(X, rusak), membutuhkan(X, Y)")
+perangkat_rusak_membutuhkan(X, Y) :- kondisi_perangkat(X, rusak), membutuhkan(X, Y).
 # Rule 3 - Identifikasi perangkat pada lantai yang sama
-prolog.assertz(r"perangkat_se_lantai(X, Y) :- perangkat(X, _, lokasi(_, L)), perangkat(Y, _, lokasi(_, L)), X \= Y")
-
+perangkat_se_lantai(X, Y) :- perangkat(X, _, lokasi(_, L)), perangkat(Y, _, lokasi(_, L)), X \= Y.
 
 # PENGUJIAN QUERY
 print("========== PENGUJIAN RULES INFERENSI ==========")
